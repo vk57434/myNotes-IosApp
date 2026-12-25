@@ -1,7 +1,7 @@
 
 workflows:
   ios-build:
-    name: Flutter iOS Simulator Build
+    name: Flutter iOS Release IPA
     max_build_duration: 60
 
     instance_type: mac_mini_m2
@@ -17,9 +17,9 @@ workflows:
       - name: Analyze Flutter project
         script: flutter analyze
 
-      - name: Build iOS Simulator app
-        script: flutter build ios --debug --simulator
+      - name: Build iOS IPA
+        script: flutter build ipa --release --no-codesign
 
     artifacts:
-      - build/ios/iphonesimulator/Runner.app
+      - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
