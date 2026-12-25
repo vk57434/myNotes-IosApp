@@ -1,6 +1,6 @@
 
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -239,7 +239,7 @@ class _NotesHomePageState extends State<NotesHomePage> {
                           )
                         : ListView.separated(
                             itemCount: filtered.length,
-                            separatorBuilder: (_, __) =>
+                            separatorBuilder: (_, _) =>
                                 const Divider(height: 1, indent: 16),
                             itemBuilder: (context, index) {
                               final note = filtered[index];
