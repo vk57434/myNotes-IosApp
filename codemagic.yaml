@@ -1,8 +1,8 @@
+
 workflows:
   ios-build:
-    name: Flutter iOS IPA Build
+    name: Free iOS Build
     max_build_duration: 60
-
     instance_type: mac_mini_m2
 
     environment:
@@ -13,13 +13,19 @@ workflows:
       - name: Install dependencies
         script: flutter pub get
 
-      - name: Configure signing
-        script: xcode-project use-profiles
+      - name: Analyze project
+        script: flutter analyze
 
-      - name: Build IPA
-        script: flutter build ipa --release
+      - name: Build iOS archive
+        script: flutter build ipa --release --no-codesign || flutter build ios --release --no-codesign
+
+      - name: Verify build files
+        script: |
+          echo "Checking iOS build outputs"
+          find build/ios -maxdepth 3 \( -name "*.xcarchive" -o -name "*.app" -o -name "*.ipa" \) -print
 
     artifacts:
       - build/ios/ipa/*.ipa
       - build/ios/archive/*.xcarchive
+      - build/ios/iphoneos/*.app
       - /tmp/xcodebuild_logs/*.log
